@@ -31,6 +31,7 @@
 
 ### Bug Fixes
 
+- Fixed startup hangs on cyclic derivations and reported unknown derivation inputs in release builds
 - Applied build-type Fortran compiler flags consistently across all CMake module targets (`basic_integrators`, `mpi_support`, `parameters`, `solver_support`)
 - Added proper `MPI_Finalize` shutdown in `MPIController` and `ReMKiT1D` executable
 - Modernized `CVODEIntegrator` with standard-conforming module-level `bind(C)` callbacks, SUNDIALS error checking, lazy context initialization, and proper resource cleanup on finalization

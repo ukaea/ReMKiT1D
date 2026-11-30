@@ -62,8 +62,9 @@ pure module subroutine initVarContainer(this,&
     integer(ik) :: i ,j ,k ,l
     integer(ik) :: numH ,numV ,minX ,maxX ,minH ,maxH ,locNumX ,locNumH
 
-    logical :: found 
-
+    integer(ik) :: numImplicit ,varIndex
+    logical :: resolvedAny
+    character(:) ,allocatable :: unresolved
     logical ,allocatable ,dimension(:) :: depthDetermined
 
     if (assertions) then 
@@ -78,16 +79,6 @@ pure module subroutine initVarContainer(this,&
 
         do i = 1,size(derivationRules)
             call assertPure(derivationRules(i)%isDefined(),"Undefined derivation rule passed to variable container constructor")
-            if (allocated(derivationRules(i)%requiredVarNames)) then
-            do j = 1, size(derivationRules(i)%requiredVarNames)
-                found = implicitVars%isVarNameRegistered(derivationRules(i)%requiredVarNames(j)%string) .or. &
-                        derivedVars%isVarNameRegistered(derivationRules(i)%requiredVarNames(j)%string)
-                call assertPure(found,"A required &
-                &variable name -"//derivationRules(i)%requiredVarNames(j)%string//&
-                "- in a derivation rule passed to variable container constructor was not found in the passed implicit &
-                &or derived variable lists")
-            end do
-            end if
         end do
 
     end if
@@ -107,11 +98,13 @@ pure module subroutine initVarContainer(this,&
                     this%requiredDerivationIndices(i)%entry(j) = &
                     implicitVars%getVarIndex(derivationRules(i)%requiredVarNames(j)%string)
 
-                else 
+                else if (derivedVars%isVarNameRegistered(derivationRules(i)%requiredVarNames(j)%string)) then
 
                     this%requiredDerivationIndices(i)%entry(j) = &
                     derivedVars%getVarIndex(derivationRules(i)%requiredVarNames(j)%string) + implicitVars%getNumVars()
-
+                else
+                    error stop "Unknown derivation dependency of "//derivedVars%getVarName(i)//": "//&
+                        derivationRules(i)%requiredVarNames(j)%string
                 end if
             end do
         else 
@@ -224,34 +217,36 @@ pure module subroutine initVarContainer(this,&
     allocate(depthDetermined(size(this%variables)))
     depthDetermined = .false.
 
-    !Set depth to determined for all implicit variables
+    ! Implicit inputs already have values. Their depth of -1 puts the first derivations at depth 0.
+    numImplicit = implicitVars%getNumVars()
+    depthDetermined(1:numImplicit) = .true.
 
-    depthDetermined(1:implicitVars%getNumVars()) = .true.
-
-    !Loop until all depths are determined
-    do 
+    do while (.not. all(depthDetermined))
+        resolvedAny = .false.
         do i = 1,size(derivationRules)
+            varIndex = numImplicit + i
+            if (depthDetermined(varIndex)) cycle
 
-            if (.not. depthDetermined(i+implicitVars%getNumVars())) then 
-                if (size(this%requiredDerivationIndices(i)%entry) == 0) then
-                    !If no variables are required set depth to 0
-                    this%derivationDepth(i+implicitVars%getNumVars()) = 0 
-                    depthDetermined(i+implicitVars%getNumVars()) = .true.
+            associate (inputs => this%requiredDerivationIndices(i)%entry)
+                if (.not. all(depthDetermined(inputs))) cycle
+                if (size(inputs) == 0) then
+                    this%derivationDepth(varIndex) = 0
                 else
-
-                    if (all(depthDetermined(this%requiredDerivationIndices(i)%entry))) then
-
-                        this%derivationDepth(i+implicitVars%getNumVars()) = &
-                        maxval(this%derivationDepth(this%requiredDerivationIndices(i)%entry)) + 1
-
-                        depthDetermined(i+implicitVars%getNumVars()) = .true.
-                    end if
-
+                    this%derivationDepth(varIndex) = maxval(this%derivationDepth(inputs)) + 1
                 end if
-            end if
+            end associate
+            depthDetermined(varIndex) = .true.
+            resolvedAny = .true.
         end do
 
-        if (all(depthDetermined)) exit
+        ! Rules may precede their inputs. If a whole pass resolves none, a cycle blocks the rest.
+        if (.not. resolvedAny) then
+            unresolved = ""
+            do i = 1,derivedVars%getNumVars()
+                if (.not. depthDetermined(numImplicit + i)) unresolved = unresolved//" "//derivedVars%getVarName(i)
+            end do
+            error stop "Cyclic derivation dependencies; unresolved variables:"//unresolved
+        end if
     end do
     call this%makeDefined()
 

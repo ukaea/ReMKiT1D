@@ -196,7 +196,7 @@
 <a id="ln-22" name="ln-22" href="#ln-22"></a><span class="k">contains</span>
 <a id="ln-23" name="ln-23" href="#ln-23"></a><span class="c">!-----------------------------------------------------------------------------------------------------------------------------------</span>
 <a id="ln-24" name="ln-24" href="#ln-24"></a><span class="k">module subroutine </span><span class="n">loadParams</span><span class="p">(</span><span class="n">this</span><span class="p">,</span><span class="n">jsonCont</span><span class="p">,</span><span class="n">mpiCont</span><span class="p">)</span><span class="w"> </span>
-<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">    </span><span class="c">!! Load parameters from &quot;./config.json&quot;</span>
+<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">    </span><span class="c">!! Load parameters from "./config.json"</span>
 <a id="ln-26" name="ln-26" href="#ln-26"></a>
 <a id="ln-27" name="ln-27" href="#ln-27"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">ModelBuilder</span><span class="p">)</span><span class="w">   </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">this</span>
 <a id="ln-28" name="ln-28" href="#ln-28"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">JSONController</span><span class="p">)</span><span class="w">  </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">jsonCont</span>
@@ -205,7 +205,7 @@
 <a id="ln-31" name="ln-31" href="#ln-31"></a><span class="w">    </span><span class="c">!! MPIController object to be used with JSON IO</span>
 <a id="ln-32" name="ln-32" href="#ln-32"></a>
 <a id="ln-33" name="ln-33" href="#ln-33"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">then </span>
-<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="k">        call </span><span class="n">assert</span><span class="p">(</span><span class="n">mpiCont</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;Undefined mpiCont passed to loadParams on model builder&quot;</span><span class="p">)</span>
+<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="k">        call </span><span class="n">assert</span><span class="p">(</span><span class="n">mpiCont</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"Undefined mpiCont passed to loadParams on model builder"</span><span class="p">)</span>
 <a id="ln-35" name="ln-35" href="#ln-35"></a><span class="w">    </span><span class="k">end if</span>
 <a id="ln-36" name="ln-36" href="#ln-36"></a>
 <a id="ln-37" name="ln-37" href="#ln-37"></a><span class="k">    call </span><span class="n">jsonCont</span><span class="p">%</span><span class="n">load</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">scalarParams</span><span class="p">)</span>
@@ -214,7 +214,7 @@
 <a id="ln-40" name="ln-40" href="#ln-40"></a><span class="k">end subroutine </span><span class="n">loadParams</span>
 <a id="ln-41" name="ln-41" href="#ln-41"></a><span class="c">!-----------------------------------------------------------------------------------------------------------------------------------</span>
 <a id="ln-42" name="ln-42" href="#ln-42"></a><span class="k">module subroutine </span><span class="n">outputUsedParams</span><span class="p">(</span><span class="n">this</span><span class="p">,</span><span class="n">jsonCont</span><span class="p">,</span><span class="n">mpiCont</span><span class="p">)</span><span class="w"> </span>
-<a id="ln-43" name="ln-43" href="#ln-43"></a><span class="w">    </span><span class="c">!! Output used parameters to &quot;./used_config.json&quot;</span>
+<a id="ln-43" name="ln-43" href="#ln-43"></a><span class="w">    </span><span class="c">!! Output used parameters to "./used_config.json"</span>
 <a id="ln-44" name="ln-44" href="#ln-44"></a>
 <a id="ln-45" name="ln-45" href="#ln-45"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">ModelBuilder</span><span class="p">)</span><span class="w">   </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">this</span>
 <a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">JSONController</span><span class="p">)</span><span class="w">  </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">jsonCont</span>
@@ -223,7 +223,7 @@
 <a id="ln-49" name="ln-49" href="#ln-49"></a><span class="w">    </span><span class="c">!! MPIController object to be used with JSON IO</span>
 <a id="ln-50" name="ln-50" href="#ln-50"></a>
 <a id="ln-51" name="ln-51" href="#ln-51"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">then </span>
-<a id="ln-52" name="ln-52" href="#ln-52"></a><span class="k">        call </span><span class="n">assert</span><span class="p">(</span><span class="n">mpiCont</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;Undefined mpiCont passed to outputUsedParams on model builder&quot;</span><span class="p">)</span>
+<a id="ln-52" name="ln-52" href="#ln-52"></a><span class="k">        call </span><span class="n">assert</span><span class="p">(</span><span class="n">mpiCont</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"Undefined mpiCont passed to outputUsedParams on model builder"</span><span class="p">)</span>
 <a id="ln-53" name="ln-53" href="#ln-53"></a><span class="w">    </span><span class="k">end if</span>
 <a id="ln-54" name="ln-54" href="#ln-54"></a><span class="k">    call </span><span class="n">jsonCont</span><span class="p">%</span><span class="n">output</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">scalarParams</span><span class="p">)</span>
 <a id="ln-55" name="ln-55" href="#ln-55"></a><span class="w">    </span><span class="k">call </span><span class="n">jsonCont</span><span class="p">%</span><span class="n">output</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">arrayParams</span><span class="p">)</span>
@@ -287,7 +287,7 @@
           <div class="col">
             <p>
               ReMKiT1D
- was developed by Stefan Mijin<br>              &copy; 2025 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+ was developed by Stefan Mijin<br>              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
 </p>
           </div>
           <div class="col">

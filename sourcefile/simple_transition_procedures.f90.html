@@ -226,7 +226,7 @@
 <a id="ln-52" name="ln-52" href="#ln-52"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">SimpleTransition</span><span class="p">)</span><span class="w">            </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">this</span><span class="w"> </span>
 <a id="ln-53" name="ln-53" href="#ln-53"></a><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="p">,</span><span class="k">allocatable</span><span class="w"> </span><span class="p">,</span><span class="k">dimension</span><span class="p">(:)</span><span class="w">            </span><span class="kd">::</span><span class="w"> </span><span class="n">energyCost</span>
 <a id="ln-54" name="ln-54" href="#ln-54"></a>
-<a id="ln-55" name="ln-55" href="#ln-55"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;getEnergy called on undefined simple transition object&quot;</span><span class="p">)</span>
+<a id="ln-55" name="ln-55" href="#ln-55"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"getEnergy called on undefined simple transition object"</span><span class="p">)</span>
 <a id="ln-56" name="ln-56" href="#ln-56"></a>
 <a id="ln-57" name="ln-57" href="#ln-57"></a><span class="w">    </span><span class="k">allocate</span><span class="p">(</span><span class="n">energyCost</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <a id="ln-58" name="ln-58" href="#ln-58"></a><span class="w">    </span><span class="n">energyCost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">this</span><span class="p">%</span><span class="n">transitionEnergy</span>
@@ -249,7 +249,7 @@
           <div class="col">
             <p>
               ReMKiT1D
- was developed by Stefan Mijin<br>              &copy; 2025 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+ was developed by Stefan Mijin<br>              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
 </p>
           </div>
           <div class="col">

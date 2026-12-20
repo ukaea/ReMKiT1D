@@ -331,32 +331,32 @@
 <a id="ln-157" name="ln-157" href="#ln-157"></a><span class="w">        </span><span class="c">!! Assumes that the velocity grid is normalized to electron thermal speed.</span>
 <a id="ln-158" name="ln-158" href="#ln-158"></a><span class="w">        </span><span class="c">!! The textbook includes (passed variables are in appearance order unless otherwise specified):</span>
 <a id="ln-159" name="ln-159" href="#ln-159"></a><span class="w">        </span><span class="c">!!</span>
-<a id="ln-160" name="ln-160" href="#ln-160"></a><span class="w">        </span><span class="c">!! &quot;flowSpeedFromFlux&quot; = flux/density (normalized to n_0 * u_0)</span>
-<a id="ln-161" name="ln-161" href="#ln-161"></a><span class="w">        </span><span class="c">!! &quot;sonicSpeed&quot; for each ion species  (negative IDs) = sqrt((poly_e * T_e + poly_i * T_i)/m_i) where i is the index of the ion species (normalized to u_0)</span>
-<a id="ln-162" name="ln-162" href="#ln-162"></a><span class="w">        </span><span class="c">!! &quot;tempFromEnergy&quot; for each species specified in config file as requiring temperature derivation = 2/3 * energy/density - mass * flux**2/(3*density**2)</span>
-<a id="ln-163" name="ln-163" href="#ln-163"></a><span class="w">        </span><span class="c">!! &quot;leftElectronGamma&quot; = sheath heat transmission coeffiecient for electrons at the left boundary using T_e and T_i</span>
-<a id="ln-164" name="ln-164" href="#ln-164"></a><span class="w">        </span><span class="c">!! &quot;rightElectronGamma&quot; = sheath heat transmission coefficient for electrons at the right boundary using T_e and T_i</span>
-<a id="ln-165" name="ln-165" href="#ln-165"></a><span class="w">        </span><span class="c">!! &quot;densityMoment&quot; = zeroth moment of f_0</span>
-<a id="ln-166" name="ln-166" href="#ln-166"></a><span class="w">        </span><span class="c">!! &quot;energyMoment&quot; = second order of f_0</span>
-<a id="ln-167" name="ln-167" href="#ln-167"></a><span class="w">        </span><span class="c">!! &quot;cclDragCoeff&quot; = Chang-Cooper-Langdon drag coefficient - assumes passed variable is the single harmonic f_0</span>
-<a id="ln-168" name="ln-168" href="#ln-168"></a><span class="w">        </span><span class="c">!! &quot;cclDiffusionCoeff&quot; = Chang-Cooper-Langdon diffusion coefficient - assumes passed variables are the single harmonic f_0 and cclWeight</span>
-<a id="ln-169" name="ln-169" href="#ln-169"></a><span class="w">        </span><span class="c">!! &quot;cclWeight&quot; = Chang-Cooper-Langdon interpolation weight - assumes passed variables are the single harmonic cclDragCoeff and cclDiffusionCoeff</span>
+<a id="ln-160" name="ln-160" href="#ln-160"></a><span class="w">        </span><span class="c">!! "flowSpeedFromFlux" = flux/density (normalized to n_0 * u_0)</span>
+<a id="ln-161" name="ln-161" href="#ln-161"></a><span class="w">        </span><span class="c">!! "sonicSpeed" for each ion species  (negative IDs) = sqrt((poly_e * T_e + poly_i * T_i)/m_i) where i is the index of the ion species (normalized to u_0)</span>
+<a id="ln-162" name="ln-162" href="#ln-162"></a><span class="w">        </span><span class="c">!! "tempFromEnergy" for each species specified in config file as requiring temperature derivation = 2/3 * energy/density - mass * flux**2/(3*density**2)</span>
+<a id="ln-163" name="ln-163" href="#ln-163"></a><span class="w">        </span><span class="c">!! "leftElectronGamma" = sheath heat transmission coeffiecient for electrons at the left boundary using T_e and T_i</span>
+<a id="ln-164" name="ln-164" href="#ln-164"></a><span class="w">        </span><span class="c">!! "rightElectronGamma" = sheath heat transmission coefficient for electrons at the right boundary using T_e and T_i</span>
+<a id="ln-165" name="ln-165" href="#ln-165"></a><span class="w">        </span><span class="c">!! "densityMoment" = zeroth moment of f_0</span>
+<a id="ln-166" name="ln-166" href="#ln-166"></a><span class="w">        </span><span class="c">!! "energyMoment" = second order of f_0</span>
+<a id="ln-167" name="ln-167" href="#ln-167"></a><span class="w">        </span><span class="c">!! "cclDragCoeff" = Chang-Cooper-Langdon drag coefficient - assumes passed variable is the single harmonic f_0</span>
+<a id="ln-168" name="ln-168" href="#ln-168"></a><span class="w">        </span><span class="c">!! "cclDiffusionCoeff" = Chang-Cooper-Langdon diffusion coefficient - assumes passed variables are the single harmonic f_0 and cclWeight</span>
+<a id="ln-169" name="ln-169" href="#ln-169"></a><span class="w">        </span><span class="c">!! "cclWeight" = Chang-Cooper-Langdon interpolation weight - assumes passed variables are the single harmonic cclDragCoeff and cclDiffusionCoeff</span>
 <a id="ln-170" name="ln-170" href="#ln-170"></a><span class="w">        </span><span class="c">!! if l=1 is resolved:</span>
-<a id="ln-171" name="ln-171" href="#ln-171"></a><span class="w">        </span><span class="c">!! &quot;fluxMoment&quot; = first moment of f_1/3 (normalized to n_0*u_0)</span>
-<a id="ln-172" name="ln-172" href="#ln-172"></a><span class="w">        </span><span class="c">!! &quot;heatFluxMoment&quot; = third moment of f_1/3 (normalized to m_e * n_0 * v_th**3 / 2)</span>
+<a id="ln-171" name="ln-171" href="#ln-171"></a><span class="w">        </span><span class="c">!! "fluxMoment" = first moment of f_1/3 (normalized to n_0*u_0)</span>
+<a id="ln-172" name="ln-172" href="#ln-172"></a><span class="w">        </span><span class="c">!! "heatFluxMoment" = third moment of f_1/3 (normalized to m_e * n_0 * v_th**3 / 2)</span>
 <a id="ln-173" name="ln-173" href="#ln-173"></a><span class="w">        </span><span class="c">!! if l=2 is resolved:</span>
-<a id="ln-174" name="ln-174" href="#ln-174"></a><span class="w">        </span><span class="c">!! &quot;viscosityTensorxxMoment&quot; = second moment of 2*f_2/15 (normalized to n_0 * e * T_0)</span>
+<a id="ln-174" name="ln-174" href="#ln-174"></a><span class="w">        </span><span class="c">!! "viscosityTensorxxMoment" = second moment of 2*f_2/15 (normalized to n_0 * e * T_0)</span>
 <a id="ln-175" name="ln-175" href="#ln-175"></a><span class="w">        </span><span class="c">!! Interpolation for staggered grids:   </span>
-<a id="ln-176" name="ln-176" href="#ln-176"></a><span class="w">        </span><span class="c">!! &quot;gridToDual&quot; = interpolates one variable from regular to staggered(dual) grid</span>
-<a id="ln-177" name="ln-177" href="#ln-177"></a><span class="w">        </span><span class="c">!! &quot;dualToGrid&quot; = interpolates one variable from staggered(dual) to regular grid</span>
-<a id="ln-178" name="ln-178" href="#ln-178"></a><span class="w">        </span><span class="c">!! &quot;distributionInterp&quot; = interpolates one distribution function (even harmonics to dual, odd to regular grid)</span>
+<a id="ln-176" name="ln-176" href="#ln-176"></a><span class="w">        </span><span class="c">!! "gridToDual" = interpolates one variable from regular to staggered(dual) grid</span>
+<a id="ln-177" name="ln-177" href="#ln-177"></a><span class="w">        </span><span class="c">!! "dualToGrid" = interpolates one variable from staggered(dual) to regular grid</span>
+<a id="ln-178" name="ln-178" href="#ln-178"></a><span class="w">        </span><span class="c">!! "distributionInterp" = interpolates one distribution function (even harmonics to dual, odd to regular grid)</span>
 <a id="ln-179" name="ln-179" href="#ln-179"></a><span class="w">        </span><span class="c">!! Other useful derivations:</span>
-<a id="ln-180" name="ln-180" href="#ln-180"></a><span class="w">        </span><span class="c">!! &quot;gradDeriv&quot; = calculates gradient of variable on regular grid, interpolating on cell faces and extrapolating at boundaries</span>
-<a id="ln-181" name="ln-181" href="#ln-181"></a><span class="w">        </span><span class="c">!! &quot;logLei&quot; = calculates electron-ion Coulomb log taking in electron temperature and density (derivations added for each ion species)</span>
-<a id="ln-182" name="ln-182" href="#ln-182"></a><span class="w">        </span><span class="c">!! &quot;logLee&quot; = calculates electron self collision Coulomb log taking in electron temperature and density </span>
-<a id="ln-183" name="ln-183" href="#ln-183"></a><span class="w">        </span><span class="c">!! &quot;logLii&quot; = calculates ion-ion collision frequency for each ion collision combination taking in the two species temperatures and </span>
-<a id="ln-184" name="ln-184" href="#ln-184"></a><span class="w">        </span><span class="c">!!            densities (used as&quot;logLiis_S&quot; where s and S are the first and second ion species name) </span>
-<a id="ln-185" name="ln-185" href="#ln-185"></a><span class="w">        </span><span class="c">!! &quot;maxwellianDistribution&quot; = calculates distribution function with Maxwellian l=0 harmonic and all other harmonics 0. Takes in temperature and density</span>
+<a id="ln-180" name="ln-180" href="#ln-180"></a><span class="w">        </span><span class="c">!! "gradDeriv" = calculates gradient of variable on regular grid, interpolating on cell faces and extrapolating at boundaries</span>
+<a id="ln-181" name="ln-181" href="#ln-181"></a><span class="w">        </span><span class="c">!! "logLei" = calculates electron-ion Coulomb log taking in electron temperature and density (derivations added for each ion species)</span>
+<a id="ln-182" name="ln-182" href="#ln-182"></a><span class="w">        </span><span class="c">!! "logLee" = calculates electron self collision Coulomb log taking in electron temperature and density </span>
+<a id="ln-183" name="ln-183" href="#ln-183"></a><span class="w">        </span><span class="c">!! "logLii" = calculates ion-ion collision frequency for each ion collision combination taking in the two species temperatures and </span>
+<a id="ln-184" name="ln-184" href="#ln-184"></a><span class="w">        </span><span class="c">!!            densities (used as"logLiis_S" where s and S are the first and second ion species name) </span>
+<a id="ln-185" name="ln-185" href="#ln-185"></a><span class="w">        </span><span class="c">!! "maxwellianDistribution" = calculates distribution function with Maxwellian l=0 harmonic and all other harmonics 0. Takes in temperature and density</span>
 <a id="ln-186" name="ln-186" href="#ln-186"></a><span class="w">        </span><span class="c">!! Also automatically includes all defined custom derivations</span>
 <a id="ln-187" name="ln-187" href="#ln-187"></a><span class="w">    </span>
 <a id="ln-188" name="ln-188" href="#ln-188"></a><span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">Textbook</span><span class="p">)</span><span class="w">          </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">textbookObj</span><span class="w"> </span>
@@ -411,7 +411,7 @@
           <div class="col">
             <p>
               ReMKiT1D
- was developed by Stefan Mijin<br>              &copy; 2025 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+ was developed by Stefan Mijin<br>              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
 </p>
           </div>
           <div class="col">

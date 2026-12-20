@@ -286,7 +286,7 @@
 <a id="ln-112" name="ln-112" href="#ln-112"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">Stencil1D</span><span class="p">)</span><span class="w"> </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">this</span>
 <a id="ln-113" name="ln-113" href="#ln-113"></a><span class="w">    </span><span class="kt">logical</span><span class="w">                       </span><span class="kd">::</span><span class="w"> </span><span class="n">stencilIsFixed</span><span class="w"> </span>
 <a id="ln-114" name="ln-114" href="#ln-114"></a>
-<a id="ln-115" name="ln-115" href="#ln-115"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;isStencilFixed called on undefined Stencil1D&quot;</span><span class="p">)</span>
+<a id="ln-115" name="ln-115" href="#ln-115"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"isStencilFixed called on undefined Stencil1D"</span><span class="p">)</span>
 <a id="ln-116" name="ln-116" href="#ln-116"></a>
 <a id="ln-117" name="ln-117" href="#ln-117"></a><span class="w">    </span><span class="n">stencilIsFixed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">fixedStencil</span><span class="p">)</span>
 <a id="ln-118" name="ln-118" href="#ln-118"></a>
@@ -299,8 +299,8 @@
 <a id="ln-125" name="ln-125" href="#ln-125"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">IntArray</span><span class="p">)</span><span class="w"> </span><span class="p">,</span><span class="k">allocatable</span><span class="w"> </span><span class="p">,</span><span class="k">dimension</span><span class="p">(:)</span><span class="w">             </span><span class="kd">::</span><span class="w"> </span><span class="n">fixedStencil</span><span class="w">  </span>
 <a id="ln-126" name="ln-126" href="#ln-126"></a>
 <a id="ln-127" name="ln-127" href="#ln-127"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">then </span>
-<a id="ln-128" name="ln-128" href="#ln-128"></a><span class="k">        call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;getFixedStencil called on undefined Stencil1D&quot;</span><span class="p">)</span>
-<a id="ln-129" name="ln-129" href="#ln-129"></a><span class="w">        </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isStencilFixed</span><span class="p">(),</span><span class="s2">&quot;getFixedStencil called on Stencil1D with no fixed stencil&quot;</span><span class="p">)</span>
+<a id="ln-128" name="ln-128" href="#ln-128"></a><span class="k">        call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"getFixedStencil called on undefined Stencil1D"</span><span class="p">)</span>
+<a id="ln-129" name="ln-129" href="#ln-129"></a><span class="w">        </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isStencilFixed</span><span class="p">(),</span><span class="s2">"getFixedStencil called on Stencil1D with no fixed stencil"</span><span class="p">)</span>
 <a id="ln-130" name="ln-130" href="#ln-130"></a><span class="w">    </span><span class="k">end if</span>
 <a id="ln-131" name="ln-131" href="#ln-131"></a>
 <a id="ln-132" name="ln-132" href="#ln-132"></a><span class="k">    </span><span class="n">fixedStencil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">this</span><span class="p">%</span><span class="n">fixedStencil</span>
@@ -324,7 +324,7 @@
           <div class="col">
             <p>
               ReMKiT1D
- was developed by Stefan Mijin<br>              &copy; 2025 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+ was developed by Stefan Mijin<br>              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
 </p>
           </div>
           <div class="col">

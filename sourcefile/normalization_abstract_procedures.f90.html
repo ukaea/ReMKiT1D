@@ -217,7 +217,7 @@
 <a id="ln-43" name="ln-43" href="#ln-43"></a>
 <a id="ln-44" name="ln-44" href="#ln-44"></a><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">found</span>
 <a id="ln-45" name="ln-45" href="#ln-45"></a>
-<a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;Normalization value requested from undefined normalization object&quot;</span><span class="p">)</span>
+<a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"Normalization value requested from undefined normalization object"</span><span class="p">)</span>
 <a id="ln-47" name="ln-47" href="#ln-47"></a>
 <a id="ln-48" name="ln-48" href="#ln-48"></a><span class="w">    </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"> </span>
 <a id="ln-49" name="ln-49" href="#ln-49"></a>
@@ -229,7 +229,7 @@
 <a id="ln-55" name="ln-55" href="#ln-55"></a><span class="k">        end if</span>
 <a id="ln-56" name="ln-56" href="#ln-56"></a><span class="k">    end do</span>
 <a id="ln-57" name="ln-57" href="#ln-57"></a>
-<a id="ln-58" name="ln-58" href="#ln-58"></a><span class="k">    if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s2">&quot;getNormalizationValue called for name not in normalization values&quot;</span>
+<a id="ln-58" name="ln-58" href="#ln-58"></a><span class="k">    if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">found</span><span class="p">)</span><span class="w"> </span><span class="k">error stop</span><span class="w"> </span><span class="s2">"getNormalizationValue called for name not in normalization values"</span>
 <a id="ln-59" name="ln-59" href="#ln-59"></a>
 <a id="ln-60" name="ln-60" href="#ln-60"></a><span class="k">end function </span><span class="n">getNormalizationValue</span>
 <a id="ln-61" name="ln-61" href="#ln-61"></a><span class="c">!-----------------------------------------------------------------------------------------------------------------------------------</span>
@@ -245,7 +245,7 @@
 <a id="ln-71" name="ln-71" href="#ln-71"></a>
 <a id="ln-72" name="ln-72" href="#ln-72"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="w"> </span>
 <a id="ln-73" name="ln-73" href="#ln-73"></a>
-<a id="ln-74" name="ln-74" href="#ln-74"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">&quot;Custom normalization value requested from undefined normalization object&quot;</span><span class="p">)</span>
+<a id="ln-74" name="ln-74" href="#ln-74"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">assertPure</span><span class="p">(</span><span class="n">this</span><span class="p">%</span><span class="n">isDefined</span><span class="p">(),</span><span class="s2">"Custom normalization value requested from undefined normalization object"</span><span class="p">)</span>
 <a id="ln-75" name="ln-75" href="#ln-75"></a>
 <a id="ln-76" name="ln-76" href="#ln-76"></a><span class="w">    </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="nb">kind</span><span class="o">=</span><span class="n">rk</span><span class="p">)</span>
 <a id="ln-77" name="ln-77" href="#ln-77"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">multConst</span><span class="p">))</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">multConst</span><span class="w"> </span>
@@ -272,7 +272,7 @@
           <div class="col">
             <p>
               ReMKiT1D
- was developed by Stefan Mijin<br>              &copy; 2025 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+ was developed by Stefan Mijin<br>              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
 </p>
           </div>
           <div class="col">

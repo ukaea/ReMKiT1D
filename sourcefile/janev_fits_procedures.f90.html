@@ -195,7 +195,7 @@
 <a id="ln-21" name="ln-21" href="#ln-21"></a><span class="k">contains</span>
 <a id="ln-22" name="ln-22" href="#ln-22"></a><span class="c">!-----------------------------------------------------------------------------------------------------------------------------------   </span>
 <a id="ln-23" name="ln-23" href="#ln-23"></a><span class="k">pure function </span><span class="n">johnsonY</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">ynm</span><span class="p">)</span>
-<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">    </span><span class="c">!! y_nm factor showing up in Johnson&#39;s formula for hydrogen excitation from state n to state m</span>
+<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">    </span><span class="c">!! y_nm factor showing up in Johnson's formula for hydrogen excitation from state n to state m</span>
 <a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">,</span><span class="n">m</span>
 <a id="ln-26" name="ln-26" href="#ln-26"></a>
 <a id="ln-27" name="ln-27" href="#ln-27"></a><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ynm</span><span class="w"> </span>
@@ -205,7 +205,7 @@
 <a id="ln-31" name="ln-31" href="#ln-31"></a><span class="k">end function </span><span class="n">johnsonY</span>
 <a id="ln-32" name="ln-32" href="#ln-32"></a><span class="c">!-----------------------------------------------------------------------------------------------------------------------------------   </span>
 <a id="ln-33" name="ln-33" href="#ln-33"></a><span class="k">pure function </span><span class="n">gFactor</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">ynm</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
-<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="w">    </span><span class="c">!! g factor showing up in oscillator strength in Johnson&#39;s formula for excitation</span>
+<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="w">    </span><span class="c">!! g factor showing up in oscillator strength in Johnson's formula for excitation</span>
 <a id="ln-35" name="ln-35" href="#ln-35"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span><span class="w"> </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="c">!! Starting state </span>
 <a id="ln-36" name="ln-36" href="#ln-36"></a>
 <a id="ln-37" name="ln-37" href="#ln-37"></a><span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">rk</span><span class="p">)</span><span class="w">    </span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ynm</span><span class="w"> </span><span class="c">!! Johnson y factor for transition from state n to state m</span>
@@ -347,7 +347,7 @@
 <a id="ln-173" name="ln-173" href="#ln-173"></a><span class="w">            </span><span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">([</span><span class="mf">0.13092d00</span><span class="w"> </span><span class="p">,</span><span class="mf">0.23581d00</span><span class="w"> </span><span class="p">,</span><span class="mf">0.00d00</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="mf">0.00d00</span><span class="p">],</span><span class="nb">kind</span><span class="o">=</span><span class="n">rk</span><span class="p">)</span>
 <a id="ln-174" name="ln-174" href="#ln-174"></a>
 <a id="ln-175" name="ln-175" href="#ln-175"></a><span class="w">        </span><span class="k">case </span><span class="n">default</span><span class="w"> </span>
-<a id="ln-176" name="ln-176" href="#ln-176"></a><span class="w">            </span><span class="k">error stop</span><span class="w"> </span><span class="s2">&quot;Janev fit csH1To345Ex called for invalid m&quot;</span>
+<a id="ln-176" name="ln-176" href="#ln-176"></a><span class="w">            </span><span class="k">error stop</span><span class="w"> </span><span class="s2">"Janev fit csH1To345Ex called for invalid m"</span>
 <a id="ln-177" name="ln-177" href="#ln-177"></a><span class="w">    </span><span class="k">end select</span>
 <a id="ln-178" name="ln-178" href="#ln-178"></a>
 <a id="ln-179" name="ln-179" href="#ln-179"></a><span class="k">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eGrid</span><span class="o">/</span><span class="n">deltaE</span><span class="w"> </span>
@@ -534,7 +534,7 @@
 <a id="ln-360" name="ln-360" href="#ln-360"></a><span class="w">            </span><span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">([</span><span class="w"> </span><span class="o">-</span><span class="mf">0.051272d00</span><span class="p">,</span><span class="w"> </span><span class="mf">0.85310d00</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.57014d00</span><span class="p">,</span><span class="w"> </span><span class="mf">0.76684d00</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00d00</span><span class="w"> </span><span class="p">],</span><span class="nb">kind</span><span class="o">=</span><span class="n">rk</span><span class="p">)</span>
 <a id="ln-361" name="ln-361" href="#ln-361"></a>
 <a id="ln-362" name="ln-362" href="#ln-362"></a><span class="w">        </span><span class="k">case </span><span class="n">default</span><span class="w"> </span>
-<a id="ln-363" name="ln-363" href="#ln-363"></a><span class="w">            </span><span class="k">error stop</span><span class="w"> </span><span class="s2">&quot;Janev fit csH123Ion called for invalid n&quot;</span>
+<a id="ln-363" name="ln-363" href="#ln-363"></a><span class="w">            </span><span class="k">error stop</span><span class="w"> </span><span class="s2">"Janev fit csH123Ion called for invalid n"</span>
 <a id="ln-364" name="ln-364" href="#ln-364"></a><span class="w">    </span><span class="k">end select</span>
 <a id="ln-365" name="ln-365" href="#ln-365"></a>
 <a id="ln-366" name="ln-366" href="#ln-366"></a><span class="k">    do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">eGrid</span><span class="p">)</span><span class="w"> </span>
@@ -688,7 +688,7 @@
           <div class="col">
             <p>
               ReMKiT1D
- was developed by Stefan Mijin<br>              &copy; 2025 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+ was developed by Stefan Mijin<br>              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
 </p>
           </div>
           <div class="col">

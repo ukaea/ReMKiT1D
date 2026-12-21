@@ -35,7 +35,7 @@
 - Applied build-type Fortran compiler flags consistently across all CMake module targets (`basic_integrators`, `mpi_support`, `parameters`, `solver_support`)
 - Added proper `MPI_Finalize` shutdown in `MPIController` and `ReMKiT1D` executable
 - Modernized `CVODEIntegrator` with standard-conforming module-level `bind(C)` callbacks, SUNDIALS error checking, lazy context initialization, and proper resource cleanup on finalization
-- Added HDF5 error checking across `HDF5Controller`, fixed `loadRestartFiles` read datatype (`h5kind_to_type`), moved `broadcastLogical(varFound)` outside the variable loop in `loadVarsSerial`, and fixed assertion messages
+- Added HDF5 error checking across `HDF5Controller`, fixed `loadRestartFiles` read datatype (`h5kind_to_type`), moved `broadcastLogical(varFound)` outside the variable loop in `loadVarsSerial`, and fixed assertio>
 - Fixed Fortran 2018 procedure conformance in `assertion_utility` and `status_printing`, and fixed `initPETScController` assertion to check `mpiCont%isDefined()`
 - Hardened `get_code_cov.sh` and auto-detected compiler-matching `gcov-<major>`
 - Fixed bug with modelbound data used as column variable
@@ -46,6 +46,8 @@
 - Fixed multi-model `TermEvaluator` matrix updates and `ModelboundData` update deduplication
 - Fixed `momentumMoment = .false.` handling in CRM transitions and cross-section derivation wiring in JSON `variableECSTransition` setup
 - Tightened energy-cost and interpolation-grid assertions in CRM transitions and variable Boltzmann stencils, and removed unused `mbData` argument from `initVariableBoltzmannStencil*`
+- Fixed parity check in `initKinDiagonalStencilTemplateDirect` (`mod` -> `modulo`) so staggered interpolation is applied for negative odd `harmonicOffset`
+- Fixed `PicardBDEIntegrator` substep retries starting from a corrupted `this%buffer` by saving accepted substeps to `outputVars`
 
 ## v1.3.0, 2025-06-24
 

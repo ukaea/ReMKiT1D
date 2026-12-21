@@ -202,7 +202,7 @@ module subroutine initKinDiagonalStencilTemplateDirect(stencilTemplateObj,envObj
 
     if (.not. fluidCol) then 
 
-        staggeredColVar = staggeredColVar .and. ( all(.not. oddL) .eqv. (mod(harmonicOffset,2) .eq. 1))
+        staggeredColVar = staggeredColVar .and. ( all(.not. oddL) .eqv. (modulo(harmonicOffset,2) .eq. 1))
 
         interpolationRequired = all(oddL) .neqv. staggeredColVar
 

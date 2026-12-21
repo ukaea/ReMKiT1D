@@ -179,7 +179,7 @@ module subroutine integrateBDE(this,manipulatedModeller,outputVars,inputVars)
                 if (firstStep) then 
                     controllerTimestep = this%getTimestepFromController(inputVars)
                 else
-                    controllerTimestep = this%getTimestepFromController(this%buffer)
+                    controllerTimestep = this%getTimestepFromController(outputVars)
                 end if
                 dt = min(dt,controllerTimestep)
             end if
@@ -190,7 +190,7 @@ module subroutine integrateBDE(this,manipulatedModeller,outputVars,inputVars)
             if (firstStep) then 
                 call tryIntegrate(this,manipulatedModeller,inputVars,dt,nonlinIter,solveSuccess)
             else
-                call tryIntegrate(this,manipulatedModeller,this%buffer,dt,nonlinIter,solveSuccess)
+                call tryIntegrate(this,manipulatedModeller,outputVars,dt,nonlinIter,solveSuccess)
             end if
 
             if (nonlinIter >=  this%maxIterations) then 
@@ -207,6 +207,7 @@ module subroutine integrateBDE(this,manipulatedModeller,outputVars,inputVars)
             end if
 
             if (solveSuccess) then
+                call copyRealArraysInPlace(outputVars%variables,this%buffer%variables)
                 elapsedTime = elapsedTime + dt
                 dt = min(dt,fullTimestep - elapsedTime)
                 this%totNumIters = this%totNumIters + nonlinIter
@@ -245,7 +246,6 @@ module subroutine integrateBDE(this,manipulatedModeller,outputVars,inputVars)
             end if 
         end do
    
-        call copyRealArraysInPlace(outputVars%variables,this%buffer%variables)
         if (inputVars%isVarNameRegistered("time") .and. (.not. timeEvolving)) &
             outputVars%variables(timeVarIndex)%entry = startingTime
 

@@ -35,7 +35,7 @@
 - Applied build-type Fortran compiler flags consistently across all CMake module targets (`basic_integrators`, `mpi_support`, `parameters`, `solver_support`)
 - Added proper `MPI_Finalize` shutdown in `MPIController` and `ReMKiT1D` executable
 - Modernized `CVODEIntegrator` with standard-conforming module-level `bind(C)` callbacks, SUNDIALS error checking, lazy context initialization, and proper resource cleanup on finalization
-- Added HDF5 error checking across `HDF5Controller`, fixed `loadRestartFiles` read datatype (`h5kind_to_type`), moved `broadcastLogical(varFound)` outside the variable loop in `loadVarsSerial`, and fixed assertio>
+- Added HDF5 error checking across `HDF5Controller`, fixed `loadRestartFiles` read datatype (`h5kind_to_type`), moved `broadcastLogical(varFound)` outside the variable loop in `loadVarsSerial`, and fixed assertion messages
 - Fixed Fortran 2018 procedure conformance in `assertion_utility` and `status_printing`, and fixed `initPETScController` assertion to check `mpiCont%isDefined()`
 - Hardened `get_code_cov.sh` and auto-detected compiler-matching `gcov-<major>`
 - Fixed bug with modelbound data used as column variable

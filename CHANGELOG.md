@@ -46,6 +46,8 @@
 - Fixed multi-model `TermEvaluator` matrix updates and `ModelboundData` update deduplication
 - Fixed `momentumMoment = .false.` handling in CRM transitions and cross-section derivation wiring in JSON `variableECSTransition` setup
 - Tightened energy-cost and interpolation-grid assertions in CRM transitions and variable Boltzmann stencils, and removed unused `mbData` argument from `initVariableBoltzmannStencil*`
+- Fixed parity check in `initKinDiagonalStencilTemplateDirect` (`mod` -> `modulo`) so staggered interpolation is applied for negative odd `harmonicOffset`
+- Fixed `PicardBDEIntegrator` substep retries starting from a corrupted `this%buffer` by saving accepted substeps to `outputVars`
 
 ## v1.3.0, 2025-06-24
 

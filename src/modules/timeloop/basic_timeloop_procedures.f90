@@ -344,6 +344,7 @@ module subroutine loop(this,envObj,modellerObj)
 
         if (dumpRestart) then 
             call printMessage("Dumping restart data")
+            if (.not. outputVals) call modellerObj%copyVarValuesTo(this%bufferVars)
             call envObj%hdf5Cont%dumpRestartFiles(envObj%mpiCont,this%bufferVars)
             timestepsSinceLastRestartDump = 0
         end if

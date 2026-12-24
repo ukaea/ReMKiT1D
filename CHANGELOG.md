@@ -49,6 +49,7 @@
 - Fixed parity check in `initKinDiagonalStencilTemplateDirect` (`mod` -> `modulo`) so staggered interpolation is applied for negative odd `harmonicOffset`
 - Fixed `PicardBDEIntegrator` substep retries starting from a corrupted `this%buffer` by saving accepted substeps to `outputVars`
 - Fixed `Timeloop%loop` dumping stale `this%bufferVars` to restart files on non-output steps by copying current variable values from `modellerObj` first
+- Fixed out-of-bounds write and last-cell overwrite in `calcScalingLBCVals` when `coCell == size(res)` by writing only the single-cell cutoff contribution to match `boundaryHarmonic` and skipping the trailing last-cell loop
 
 ## v1.3.0, 2025-06-24
 

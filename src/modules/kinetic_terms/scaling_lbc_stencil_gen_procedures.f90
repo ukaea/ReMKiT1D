@@ -134,6 +134,16 @@ module subroutine calcScalingLBCVals(this,varCont,res,mbData,hostModel)
                                          /(this%vGrid(coCell-1)*this%vGridWidths(coCell-1))
             end do
 
+            if (coCell == size(res)) then
+                do j = 1,size(this%includedDecompHarmonics)
+                    res(coCell)%entry(j) = scalingFactors(1+mod(this%includedDecompHarmonics(j)-1,2))&
+                                                *interpCoords(2)**2*interpWidths(2)&
+                                                *interpCoeffs(2)*this%bufferPl(coCell,this%includedDecompHarmonics(j))&
+                                                /(this%vGrid(coCell)*this%vGridWidths(coCell))
+                end do
+                return
+            end if
+
             do j = 1,size(this%includedDecompHarmonics)
 
                 res(coCell)%entry(2*j-1) = scalingFactors(1+mod(this%includedDecompHarmonics(j)-1,2))&
